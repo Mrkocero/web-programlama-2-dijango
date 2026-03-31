@@ -1,0 +1,55 @@
+{% extends 'anketler/base.html' %}
+
+{% block content %}
+<div class="header-nav">
+    <a href="{% url 'anketler:index' %}" class="back-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+        </svg>
+    </a>
+    <div class="progress-indicator">
+        <div class="progress-text">
+            <span>Oylama Süreci</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 50%;"></div>
+        </div>
+    </div>
+</div>
+
+<div class="vote-form-container">
+    <h1 class="page-title" style="margin-bottom: 2rem; font-size: 1.5rem;">{{ poll.title }}</h1>
+    
+    {% if error_message %}
+        <div class="error-message">{{ error_message }}</div>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+    <form action="{% url 'anketler:vote' poll.id %}" method="post">
+    {% csrf_token %}
+    
+    {% for question in poll.question_set.all %}
+    <div style="margin-bottom: 2rem;">
+        <h2 class="vote-form-title">{{ question.question_text }}</h2>
+        <fieldset>
+            {% for choice in question.choice_set.all %}
+                <label class="choice-label" for="choice{{ choice.id }}">
+                    <input type="radio" name="question_{{ question.id }}" id="choice{{ choice.id }}" value="{{ choice.id }}">
+                    <div class="radio-custom"></div>
+                    <span class="choice-text">{{ choice.choice_text }}</span>
+                </label>
+            {% endfor %}
+        </fieldset>
+    </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn-submit">Oy Ver</button>
+    </form>
+    {% else %}
+    <div style="text-align: center; color: var(--text-secondary); padding: 2rem 0;">
+        <p style="margin-bottom: 1rem;">Oylarınızı kaydedebilmek için lütfen giriş yapın veya üye olun.</p>
+        <a href="{% url 'login' %}?next={{ request.path }}" style="display: inline-block; padding: 0.75rem 1.5rem; border-radius: 20px; text-decoration: none; font-size: 0.95rem; background-color: rgba(66, 133, 244, 0.1); border: 1px solid var(--accent-blue); color: var(--accent-blue); transition: var(--transition);">Giriş Yap</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

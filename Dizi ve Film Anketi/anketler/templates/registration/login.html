@@ -1,0 +1,38 @@
+{% extends 'anketler/base.html' %}
+
+{% block title %}Giriş Yap{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Giriş Yap</h1>
+</div>
+
+<div class="index-layout" style="justify-content: center;">
+    <div class="create-poll-section" style="flex: 0 0 400px; max-width: 100%;">
+        <div class="vote-form-container" style="background-color: var(--bg-card); padding: 2rem;">
+            {% if form.errors %}
+                <div class="error-message">Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.</div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Kullanıcı Adı</label>
+                    <input type="text" name="username" class="form-input" required autofocus>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Şifre</label>
+                    <input type="password" name="password" class="form-input" required>
+                </div>
+                
+                <button type="submit" class="btn-submit" style="margin-top: 2rem;">Giriş Yap</button>
+                <input type="hidden" name="next" value="{{ next }}">
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+                Hesabınız yok mu? <a href="{% url 'anketler:register' %}" style="color: var(--accent-blue);">Kayıt Ol</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
